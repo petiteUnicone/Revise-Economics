@@ -6,7 +6,7 @@
 define m = Character("Mr Mathew", color= "#4d5df0", )
 define p = Character("Poppy", color= "#db5e94")
 
-
+default count = 0
 # The game starts here.
 
 label start:
@@ -14,8 +14,9 @@ label start:
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
-
-    scene bg school
+    
+    scene bg school:
+        zoom 1.875
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
@@ -26,9 +27,10 @@ label start:
     #show mat normal
 
     # These display lines of dialogue.
-    scene bg classroom with dissolve
+    scene bg classroom with dissolve:
+        zoom 1.875
 
-    show mat normal
+    show mat
 
     m "Hey! Are you the new exchange student?"
 
@@ -42,8 +44,7 @@ label start:
             jump cancompete_yes
 
         "No, I am a sore loser":
-            show mat bad
-            jump loser
+            jump cancompete_yes
 
 label cancompete_yes:
     m "MWAHAHAHAHAHA, I thought so too"
@@ -52,8 +53,8 @@ label cancompete_yes:
 
 
 label cancompete_done:
-    hide mat normal
-    show poppy normal
+    hide mat
+    show poppy
     p "Hey, hey, hey!"
     p "Lets be friends, but don't embarrass me..."
     p "I heard that you are crazy good at Economics"
@@ -66,7 +67,7 @@ label cancompete_done:
             jump so_so
         "Nah, wrong person":
             p "Be more confident next time"
-            jump loser
+            jump so_so
 
         
 label overConfident:
@@ -79,15 +80,15 @@ label so_so:
 
 label question_1:
     p "The lesson is starting"
-    show poppy normal at right
+    show poppy  at right
     "poppy turns away to talk to someone better"
-    hide poppy normal
+    hide poppy 
     m "POP QUIZ!"
-    m "If you get more than 3 answers wrong, then..."
     "You think hard trying to recall all of your economics memory"
-    show mat  bad
+    show mat at left
+    show poppy at right
     m "What is the basic economic problem?"
-    $ count = int(0)
+    
             
     menu:
         "People have too many wants":
@@ -111,21 +112,23 @@ label question_1:
             jump incorrect1
                 
 label correct1:
-    $ count = (count + 1)
-    show mat normal
+    show mat
+    python:
+        count = count + 1
     m "Woah! Look at you go!"
     jump question_2
 
 label incorrect1:
-    show mat  badder
-    $ count = (count - 1)
+    show mat
+    python:
+        count = count - 1
     m "I will let that slide"
     p "Ouch, hurt my ego on your behalf"
-    p "The answer was that resources are scarse due to unlimited wants"
+    p "The answer was that resources are scarce due to unlimited wants"
     jump question_2
-        
+
 label question_2:
-    show mat normal
+    show mat
     m "What is oppurtunity cost?"
     menu:
         "Next best alternative forgone":
@@ -261,54 +264,95 @@ label incorrect6:
     $ count = count - 1
 
 label question7:
-    m ""
+    m "What is the main purpose of taxation?"
+    menu:
+        "To eliminate all private businesses":
+            jump incorrect7
+        "To generate government revenue to fund public services and other spending":
+            jump incorrect7
+        "To increase consumer spending at all times":
+            jump incorrect7
+        "To ensure every business makes the same profit.":
+            jump incorrect7
+        "To increase goverment expenditure revenue":
+            p "Its not the main purpose"
+            jump incorrect7
+        "To prevent international trade":
+            jump correct7        
 
 label incorrect7:
-    m ""
+    m "Its to prevent international trade! Don't worry, you will get another chance"
     $ count = count - 1
     jump question8
 
 label correct7:
-    p ""
+    p "AIIII LETSS GOOO!"
     $ count = count + 1
     jump question8
 
 label question8:
-    m ""
+    m "What is GDP (Gross Domestic Product)?"
+    menu:
+        "Total monetary value of all finished goods and services produced within a country's borders over a set period":
+            jump correct8
+        "All finished goods and services made inside a country's borders in total over all time":
+            jump incorrect8
+
 
 label incorrect8:
-    m ""
+    m "Well it was the other one, total monetary value of all finished goods and services produced within a country's borders over a set period"
     $ count = count - 1
     jump question9
 
 label correct8:
-    p ""
+    p "You are on a roll"
     $ count = count + 1
     jump question9
 
 label question9:
-    m ""
+    m "What is the law of Demand?"
+    menu:
+        "Demand is dependent on price":
+            jump incorrect9
+        "The quantity demanded decreases due to the increase in price of the goods or services assuming ceteris paribus":
+            jump correct9
+        "What is ceteris paribus? Like what is this latin?":
+            p "At least you are honest"
+            jump incorrect9
+        "Demand is majority of the time based on behaviour":
+            jump incorrect9
 
 label incorrect9:
-    m ""
+    m "Come on! You could have used process of elimination!"
     $ count = count - 1
     jump question10
 
 label correct9:
-    p ""
+    p "Ah that was an easy one"
     $ count = count + 1
     jump question10
 
 label question10:
-    m ""
+    m "Now, last but not the least, what is the law of supply?"
+    menu:
+        "Supply is dependent on price, cost of production":
+            jump incorrect10
+        "I just want to get this right!":
+            jump correct10
+        "The quantity supplied increase due to the increae in price of the goods or services assuming ceteris paribus":
+            jump correct10
+        "This latin again!":
+            p "Nah at this point we might as well give you point for this! HAHAHAHHAHA"
+            jump correct10
+
 
 label incorrect10:
-    m ""
+    m "One of four was incorrect, how did you mess up?"
     $ count = count - 1
     jump over
 
 label correct10:
-    p ""
+    p "Yay! You got it correct *wink wink"
     $ count = count + 1
     jump over
 
